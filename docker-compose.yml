@@ -1,0 +1,14 @@
+# docker-compose.yml for TalentBridge AI
+version: '3.8'
+
+services:
+  talentbridge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: talentbridge-ai-service
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    restart: unless-stopped
